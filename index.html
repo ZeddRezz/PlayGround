@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090d17" />
+  <title>AFTERLIGHT — A Hero's Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <main id="app" class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Afterlight home"><span class="mark">✳</span> AFTERLIGHT <span class="edition">// INTERACTIVE FICTION</span></a>
+      <div class="top-meta"><span class="live-dot"></span> NEW HARBOR, 2049 <span class="top-divider">|</span><button class="text-button" id="sound-toggle" aria-label="Toggle sound">SOUND OFF</button></div>
+    </header>
+    <section id="creator" class="creator-screen">
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR STORY STARTS HERE <span class="issue">ISSUE Nº 001</span></div>
+          <h1>THE CITY<br>NEEDS A <span class="accent-word">HERO.</span></h1>
+          <p class="intro-deck">One strange night changed everything. Now New Harbor is counting on someone it doesn't even know exists.</p>
+          <div class="intro-foot"><span class="scroll-mark">↓</span> BUILD YOUR LEGEND <span class="foot-rule"></span></div>
+        </div>
+        <div class="cover-art" aria-label="Illustration of a masked hero overlooking a neon city">
+          <div class="cover-grid"></div><div class="city-glow"></div><div class="moon"></div>
+          <div class="cover-city"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="hero-silhouette"><div class="cape"></div><div class="body-shape"></div><div class="hero-head"></div><div class="hero-glow"></div></div>
+          <div class="cover-caption"><span>NEW HARBOR</span><span>AFTER THE IMPACT</span></div>
+          <div class="cover-stamp">A CITY<br>ON THE<br>EDGE</div>
+        </div>
+      </div>
+      <div class="creator-layout">
+        <div class="creator-form">
+          <div class="section-heading"><span class="section-number">01</span><div><h2>Make it personal.</h2><p>Every legend begins with a name.</p></div></div>
+          <label class="field-label" for="hero-name">HERO NAME <span>REQUIRED</span></label>
+          <div class="name-input-wrap"><input id="hero-name" maxlength="20" autocomplete="off" placeholder="What do they call you?" /><span id="name-count">0 / 20</span></div>
+          <div class="field-label origin-label">YOUR BEGINNING <span>CHOOSE ONE</span></div>
+          <div class="choice-grid" id="origin-options">
+            <button class="choice-card selected" data-origin="awakening"><span class="choice-icon">✦</span><span class="choice-title">THE AWAKENING</span><span class="choice-desc">Power found you when you needed it most.</span><span class="choice-bonus">+2 WILL</span></button>
+            <button class="choice-card" data-origin="legacy"><span class="choice-icon">◈</span><span class="choice-title">THE LEGACY</span><span class="choice-desc">A name, a promise, a city to protect.</span><span class="choice-bonus">+2 HEART</span></button>
+            <button class="choice-card" data-origin="experiment"><span class="choice-icon">⌬</span><span class="choice-title">THE EXPERIMENT</span><span class="choice-desc">Science made you extraordinary. Barely.</span><span class="choice-bonus">+2 WITS</span></button>
+          </div>
+          <div class="field-label power-label">YOUR GIFT <span>CHOOSE ONE</span></div>
+          <div class="power-list" id="power-options">
+            <button class="power-option selected" data-power="kinetic"><span class="power-symbol kinetic">↗</span><span class="power-info"><strong>KINETIC FORCE</strong><small>Hit hard. Move faster. Never stay down.</small></span><span class="power-stat">MIGHT +2</span><span class="radio-dot"></span></button>
+            <button class="power-option" data-power="mind"><span class="power-symbol mind">◉</span><span class="power-info"><strong>PSIONIC MIND</strong><small>See the unseen. Turn thought into action.</small></span><span class="power-stat">WITS +2</span><span class="radio-dot"></span></button>
+            <button class="power-option" data-power="light"><span class="power-symbol light">☼</span><span class="power-info"><strong>AFTERLIGHT</strong><small>Shape living light. Become a beacon.</small></span><span class="power-stat">WILL +2</span><span class="radio-dot"></span></button>
+            <button class="power-option" data-power="tech"><span class="power-symbol tech">⌘</span><span class="power-info"><strong>HYPERTECH</strong><small>Every machine is an open door.</small></span><span class="power-stat">WITS +1 · MIGHT +1</span><span class="radio-dot"></span></button>
+          </div>
+          <button class="begin-button" id="begin-game"><span>STEP INTO THE LIGHT</span><span>→</span></button>
+          <p class="form-note">Your choices shape the story. The dice decide what happens next.</p>
+        </div>
+        <aside class="rules-card">
+          <div class="rules-tag">THE RULES OF THE NIGHT</div>
+          <h3>One die.<br>Infinite outcomes.</h3>
+          <p>Roll a <b>20-sided die</b> for risky moments. Add your attribute and power bonuses. Beat the target number to succeed.</p>
+          <div class="mini-die">D20</div>
+          <div class="rule-row"><span class="rule-swatch success"></span><span><b>10+</b> A fair shot</span></div>
+          <div class="rule-row"><span class="rule-swatch critical"></span><span><b>15+</b> Against the odds</span></div>
+          <div class="rule-row"><span class="rule-swatch fail"></span><span><b>20</b> A legendary moment</span></div>
+          <div class="rule-divider"></div>
+          <div class="rules-footer"><span>NO WRONG WAY TO BE A HERO</span><span>✳</span></div>
+        </aside>
+      </div>
+      <footer class="site-footer"><span>AFTERLIGHT // A TEXT ADVENTURE</span><span>BUILT ON COURAGE &amp; A LITTLE LUCK</span></footer>
+    </section>
+    <section id="game" class="game-screen hidden">
+      <div class="game-header"><div class="chapter-label"><span class="live-dot"></span><span id="chapter-kicker">CHAPTER ONE</span><span class="chapter-divider">/</span><span id="chapter-title">THE SIGNAL</span></div><div class="game-controls"><button id="restart-game" class="text-button">↻ START OVER</button><button id="back-to-creator" class="text-button">✎ HERO</button></div></div>
+      <div class="game-layout">
+        <aside class="hero-panel">
+          <div class="hero-card-art"><div class="hero-card-sky"></div><div class="hero-card-city"></div><div class="hero-card-cape"></div><div class="hero-card-body"></div><div class="hero-card-head"></div><div class="hero-card-emblem">✳</div><div class="hero-card-name" id="card-name">NIGHTFALL</div><div class="hero-card-origin" id="card-origin">THE AWAKENING</div></div>
+          <div class="hero-stats"><div class="stat-heading">FIELD STATUS <span>LV. 01</span></div><div class="health-row"><span>VITALS</span><div class="health-track"><i id="health-fill"></i></div><b id="health-value">10 / 10</b></div><div id="stats-list" class="stats-list"></div><div class="power-badge"><span id="power-mark">↗</span><div><small>GIFT</small><b id="power-name">KINETIC FORCE</b></div></div><div class="inventory"><div class="stat-heading">IN YOUR POCKETS</div><div id="inventory-list" class="inventory-list">Nothing but potential.</div></div></div>
+        </aside>
+        <section class="story-panel">
+          <div class="story-topline"><span id="scene-location">HARBOR DISTRICT · 11:47 PM</span><span id="scene-count">SCENE 01 — 04</span></div>
+          <div id="story-content" class="story-content"></div>
+          <div id="roll-display" class="roll-display hidden"><div class="die-face" id="die-face">—</div><div class="roll-copy"><span id="roll-label">ABILITY CHECK</span><strong id="roll-result">Waiting on the dice...</strong><small id="roll-breakdown"></small></div></div>
+          <div id="choices" class="choices"></div>
+          <div id="epilogue-actions" class="epilogue-actions hidden"><button class="begin-button" id="play-again"><span>WRITE A NEW LEGEND</span><span>→</span></button></div>
+          <div class="story-bottom"><span><i class="tiny-diamond"></i> YOUR CHOICES MATTER</span><span id="story-prompt">CHOOSE YOUR NEXT MOVE</span></div>
+        </section>
+        <aside class="log-panel"><div class="log-heading"><span>✳</span> FIELD NOTES <i></i></div><p class="log-subtitle">THE NIGHT, SO FAR</p><div id="log-list" class="log-list"></div><div class="log-footer">A CITY IS MADE OF PEOPLE.<br>DON'T FORGET THAT.</div></aside>
+      </div>
+      <footer class="site-footer"><span>AFTERLIGHT // A TEXT ADVENTURE</span><span id="save-status">PROGRESS SAVES AUTOMATICALLY</span></footer>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
