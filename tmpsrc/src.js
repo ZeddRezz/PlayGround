@@ -55,7 +55,6 @@ function enterEncounter(e){
   if(encounter||e.dead)return;
   encounter=e;turn='player';turnLock=false;
   const c=document.getElementById('center');
-  c.queryHTML='';
   c.innerHTML='<div class="mission">DUEL STARTED<small>YOUR TURN // SLASH TO ATTACK</small></div>';
   c.style.opacity=1;
   player.position.copy(e.position.clone().add(new THREE.Vector3(0,0,3)));
