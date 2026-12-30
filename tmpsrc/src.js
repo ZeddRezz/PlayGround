@@ -88,14 +88,18 @@ function refreshLoadout(){
 }
 function applyGear(){
   const s=gearStats();
-  maxHp=100+(equipped.armor===1?35:(equipped.armor===0||equipped.armor===2)?10:10)+level*5;
-  hp=Math.min(maxHp,hp);
+  const armorBonus=equipped.armor===1?35:equipped.armor===0||equipped.armor===2?10:0;
+  const oldMax=Math.max(1,maxHp);
+  const ratio=hp/oldMax;
+  maxHp=100+armorBonus+(level-1)*5;
+  hp=Math.min(maxHp,Math.max(1,Math.round(maxHp*ratio)));
   document.getElementById('hp').style.width=(hp/maxHp*100)+'%';
   applyEquipmentVisuals();updateSkills();
 }
 function gainXP(amount){
-  xp+=amount+(equipped.weapon===2?1:0);let need=level*100;
-  if(xp>=need){xp-=need;level++;skillPoints++;maxHp+=5;hp=maxHp;applyGear();showLevelUp()}
+  xp+=amount+(equipped.weapon===2?1:0);
+  while(xp>=level*100){xp-=level*100;level++;skillPoints++;showLevelUp()}
+  applyGear();
   document.getElementById('level').textContent=`LV ${level} // ${xp} XP`;
   document.getElementById('xpfill').style.width=Math.min(100,xp/(level*100)*100)+'%';
 }
@@ -153,9 +157,9 @@ function slash(){
     sword.rotation.x=-1.5;setTimeout(()=>sword.rotation.x=-.7,180);
   }
 }
-document.getElementById('attack').addEventListener('pointerdown',e=>{e.preventPreventDefault?.();slash()});
+document.getElementById('attack').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();slash()});
 document.getElementById('dash').addEventListener('pointerdown',()=>{const gear=gearStats();const speed=Math.max(1.2,2+gear.spd*.18);player.position.add(new THREE.Vector3(Math.sin(aim),0,Math.cos(aim)).multiplyScalar(speed))});
-addEventListener('pointerdown',e=>{if(e.target.closest('#controls'))return;if(started&&e.pointerType==='mouse')slash()});
+addEventListener('pointerdown',e=>{if(e.target.closest('#controls,#loadout,#loadoutBtn,#start'))return;if(started&&e.pointerType==='mouse')slash()});
 // mobile stick
 const stick=document.getElementById('stick'),knob=document.getElementById('knob');let joy={x:0,y:0};stick.addEventListener('pointermove',e=>{if(!stick.hasPointerCapture(e.pointerId))return;const r=stick.getBoundingRect?.()||stick.getBoundingClientRect();let x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);const d=Math.hypot(x,y)||1,xs=x/d,ys=y/d;if(d>34){x=xs*34;y=ys*34}knob.style.transform=`translate(${x}px,${y}px)`;joy.x=x/34;joy.y=y/34});
 stick.addEventListener('pointerdown',e=>stick.setPointerCapture(e.pointerId));stick.addEventListener('pointerup',()=>{joy.x=joy.y=0;knob.style.transform=''})
@@ -165,6 +169,6 @@ document.getElementById('play').onclick=()=>{started=true;document.getElementByI
 function update(){requestAnimationFrame(update);const dt=.016;if(started&&turn==='free'){let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;let dz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;if(dx||dz){const len=Math.hypot(dx,dz)||1;dx/=len;dz/=len;const gear=gearStats();const speed=.13+(gear.spd*.012);player.position.x+=dx*speed;player.position.z+=dz*speed;aim=Math.atan2(dx,dz);player.rotation.y=aim;moving=true}else moving=false;player.position.x=THREE.MathUtils.clamp(player.position.x,-17,17);player.position.z=THREE.MathUtils.clamp(player.position.z,-14,14);if(moving){legs[0].rotation.x=Math.sin(performance.now*.012)*.35;legs[1].rotation.x=-legs[0].rotation.x}else legs.forEach(l=>l.rotation.x=0)}
 for(const e of enemies){if(e.dead||encounter)continue;const d=e.position.distanceTo(player.position);if(d<2.2){enterEncounter(e)}else if(d<12){const dir=player.position.clone().sub(e.position).normalize();e.position.addScaledVector(dir,.035);e.lookAt(player.position.x,1.5,player.position.z)}}
 const camTarget=player.position.clone().add(new THREE.Vector3(0,5,9));camera.position.lerp(camTarget,.055);camera.lookAt(player.position.x,2,player.position.z);
-const live=enemies.filter(e=>!e.dead).length;if(live===0){document.getElementById('objectiveText').textContent='DISTRICT SECURED';document.querySelector('.mission').innerHTML='BLOCK CLEARED<small>MOON MARKET // COMPLETE</small>';document.getElementById('center').style.opacity=1}
+const live=enemies.filter(e=>!e.dead).length;if(live===0&&!window.__districtCleared){window.__districtCleared=true;document.getElementById('objectiveText').textContent='DISTRICT SECURED';const c=document.getElementById('center');c.innerHTML='<div class="mission">BLOCK CLEARED<small>MOON MARKET // COMPLETE</small></div>';c.style.opacity=1}
 renderer.render(scene,camera)}update();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
